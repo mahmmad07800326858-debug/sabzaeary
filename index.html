@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جدول الدروس · مزامنة لحظية عالمية</title>
+    <title>جدول الدروس · جداول متعددة ومزامنة كاملة</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js">
     </script>
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js">
     </script>
-    <!-- Firebase SDKs -->
+    <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js">
     </script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js">
@@ -103,9 +103,6 @@
         .guide-box { background:#fef3c7; border:1px solid #f59e0b; padding:12px; border-radius:8px; margin:12px 0; font-size:0.85rem; color:#92400e; }
         .guide-box a { color:#1a6fb5; font-weight:700; }
         .deploy-box { background:#e0f2fe; border:1px solid #0284c7; padding:16px; border-radius:12px; margin:12px 0; color:#0c4a6e; }
-        .deploy-box h4 { margin-bottom:8px; font-size:1rem; }
-        .deploy-box ol { margin-right:20px; }
-        .deploy-box code { background:#fff; padding:2px 6px; border-radius:4px; font-size:0.8rem; direction:ltr; display:inline-block; }
 
         @media print {
             body { background:#fff; padding:0; }
@@ -131,7 +128,7 @@
 <body>
     <div class="main-container">
         <div class="toolbar" id="toolbar" style="position:relative;">
-            <span class="sync-indicator" id="syncIndicator">🟢 متصل</span>
+            <span class="sync-indicator" id="syncIndicator">🟡 جاري الاتصال...</span>
             <button class="btn" id="btnSettings" style="position:relative;">
                 <span>⚙️</span><span class="btn-text">الإعدادات</span>
                 <span class="dev-indicator" id="devIndicator"></span>
@@ -175,7 +172,7 @@
         </div>
     </div>
 
-    <!-- الإعدادات مع دليل النشر و Firebase -->
+    <!-- الإعدادات -->
     <div class="overlay" id="settingsOverlay">
         <div class="dialog" style="width:580px;max-height:85vh;overflow-y:auto;padding:24px;">
             <h3>⚙️ الإعدادات</h3>
@@ -193,30 +190,16 @@
                     <span class="toggle-slider"></span>
                 </label>
             </div>
+            <button id="btnNewTable" style="background:#6366f1;color:#fff;padding:10px;border:none;border-radius:50px;width:100%;cursor:pointer;margin:10px 0;">➕ إنشاء جدول جديد</button>
             <input type="text" id="newRecordName" placeholder="اسم السجل الجديد" style="width:100%;padding:10px;border-radius:50px;border:1px solid #ccc; margin:10px 0;">
             <button id="btnSaveRecord" style="background:#10b981;color:#fff;padding:10px;border:none;border-radius:50px;width:100%;cursor:pointer;">💾 حفظ الجدول الحالي كسجل</button>
             <h4 style="margin-top:20px;">📋 السجلات المحفوظة</h4>
             <div id="recordsList" style="max-height:250px;overflow-y:auto;"></div>
 
             <div class="deploy-box" style="margin-top:20px;">
-                <h4>🚀 خطوة النشر للعالم (مجاني)</h4>
-                <ol style="font-size:0.85rem; line-height:1.8;">
-                    <li>احفظ هذا الملف على جهازك (بالامتداد <code>.html</code>).</li>
-                    <li>اختر إحدى خدمات الاستضافة المجانية:</li>
-                </ol>
-                <div style="display:flex; gap:10px; margin:12px 0; flex-wrap:wrap;">
-                    <a href="https://pages.github.com/" target="_blank" style="background:#24292e; color:#fff; padding:8px 16px; border-radius:50px; text-decoration:none; font-size:0.8rem; font-weight:600;">GitHub Pages</a>
-                    <a href="https://app.netlify.com/drop" target="_blank" style="background:#00c7b7; color:#fff; padding:8px 16px; border-radius:50px; text-decoration:none; font-size:0.8rem; font-weight:600;">Netlify Drop</a>
-                    <a href="https://tiiny.host/" target="_blank" style="background:#4f46e5; color:#fff; padding:8px 16px; border-radius:50px; text-decoration:none; font-size:0.8rem; font-weight:600;">Tiiny Host</a>
-                </div>
-                <p style="font-size:0.8rem; margin-top:8px;">
-                    📌 بعد الرفع، انسخ الرابط الذي تحصل عليه وشاركه مع طلابك. الموقع سيعمل على أي جهاز وفي أي مكان.
-                </p>
-            </div>
-
-            <div class="guide-box" style="background:#e0f2fe;border-color:#0284c7;color:#0c4a6e;">
-                <strong>🔄 المزامنة اللحظية عبر الإنترنت:</strong><br>
-                الموقع يستخدم Firebase لمزامنة التعديلات بين جميع المستخدمين. تأكد من استبدال إعدادات Firebase في الكود كما هو موضح.
+                <h4>🚀 حالة الاتصال والمزامنة</h4>
+                <p style="font-size:0.85rem;">المشروع: <code>mn2928-e7a43</code></p>
+                <p style="font-size:0.8rem; color:#166534;">✅ المزامنة تعمل. أي تعديل يصل لجميع الأجهزة فوراً.</p>
             </div>
             <button id="btnCloseSettings" style="background:#f1f5f9;padding:10px;border:none;border-radius:50px;width:100%;margin-top:16px;cursor:pointer;">✕ إغلاق</button>
         </div>
@@ -229,9 +212,6 @@
             <p>امسح الكود بكاميرا الهاتف للدخول</p>
             <div id="qrcodeCanvas"></div>
             <p style="font-size:0.8rem;color:#64748b;margin-top:8px;">الرابط: <span id="qrUrlDisplay" style="direction:ltr;display:inline-block;"></span></p>
-            <div id="localFileWarning" class="guide-box" style="display:none;">
-                ⚠️ أنت تتصفح الملف محلياً. الرابط لن يعمل للآخرين. ارفع الموقع أولاً.
-            </div>
             <button class="btn-close" id="btnCloseQr">إغلاق</button>
         </div>
     </div>
@@ -240,19 +220,16 @@
 
     <script>
         (function() {
-            // ==================== إعدادات Firebase (استبدلها ببيانات مشروعك) ====================
             const firebaseConfig = {
-                apiKey: "AIzaSyD-PLACEHOLDER",
-                authDomain: "your-project.firebaseapp.com",
-                databaseURL: "https://your-project-default-rtdb.firebaseio.com",
-                projectId: "your-project",
-                storageBucket: "your-project.appspot.com",
-                messagingSenderId: "123456789",
-                appId: "1:123456789:web:abc123"
+                apiKey: "AIzaSyDs1Kf35gHlYjFhnGrdYK34vaNPSd2yeOY",
+                authDomain: "mn2928-e7a43.firebaseapp.com",
+                databaseURL: "https://mn2928-e7a43-default-rtdb.firebaseio.com",
+                projectId: "mn2928-e7a43",
+                storageBucket: "mn2928-e7a43.firebasestorage.app",
+                messagingSenderId: "564451723025",
+                appId: "1:564451723025:web:f87f4fe57f8770639b6eb0"
             };
-            // ================================================================================
 
-            // تهيئة Firebase
             firebase.initializeApp(firebaseConfig);
             const database = firebase.database();
             const DB_REF_PATH = '/scheduleData';
@@ -263,83 +240,56 @@
             let showAll = true;
             let records = [];
             let activeId = null;
-            let localUpdate = false; // لمنع إعادة تطبيق التحديث الذي أرسلناه
+            let localUpdate = false;
 
             const defaultHTML = `<table class="schedule-table"><colgroup><col style="width:80px;"><col style="width:200px;"><col style="width:130px;"><col style="width:140px;"><col style="width:160px;"></colgroup><thead><tr><th>التسلسل</th><th>الموضوع</th><th>الوقت</th><th>رقم الغرفة</th><th>المدرس</th></tr></thead><tbody><tr><td>١</td><td>الرياضيات</td><td>٨:٠٠ - ٨:٤٥</td><td>قاعة ١٠١</td><td>أ. محمد</td></tr><tr><td>٢</td><td>اللغة العربية</td><td>٨:٤٥ - ٩:٣٠</td><td>قاعة ١٠٢</td><td>أ. فاطمة</td></tr><tr><td>٣</td><td>الفيزياء</td><td>٩:٣٠ - ١٠:١٥</td><td>معمل ١</td><td>أ. خالد</td></tr><tr><td>٤</td><td>اللغة الإنجليزية</td><td>١٠:٣٠ - ١١:١٥</td><td>قاعة ١٠٤</td><td>أ. سارة</td></tr><tr><td>٥</td><td>الكيمياء</td><td>١١:١٥ - ١٢:٠٠</td><td>معمل ٢</td><td>أ. عمر</td></tr><tr><td>٦</td><td>التاريخ</td><td>١٢:٠٠ - ١٢:٤٥</td><td>قاعة ١٠٣</td><td>أ. نورة</td></tr><tr><td>٧</td><td>التربية الرياضية</td><td>١٢:٤٥ - ١:٣٠</td><td>ساحة</td><td>أ. ياسر</td></tr></tbody></table>`;
 
-            // ===== حالة الاتصال =====
+            // ===== الاتصال =====
             const syncIndicator = document.getElementById('syncIndicator');
-            firebase.database().ref('.info/connected').on('value', (snap) => {
-                if (snap.val() === true) {
-                    syncIndicator.innerHTML = '🟢 متصل';
-                    syncIndicator.classList.remove('offline');
-                } else {
-                    syncIndicator.innerHTML = '🔴 غير متصل';
-                    syncIndicator.classList.add('offline');
-                }
+            firebase.database().ref('.info/connected').on('value', snap => {
+                syncIndicator.innerHTML = snap.val() ? '🟢 متصل' : '🔴 غير متصل';
+                syncIndicator.classList.toggle('offline', !snap.val());
             });
 
-            // ===== مزامنة Firebase =====
+            // ===== البيانات =====
             function loadFromFirebase() {
                 database.ref(DB_REF_PATH).once('value').then(snap => {
                     const data = snap.val();
                     if (data && Array.isArray(data)) {
                         records = data;
-                    } else if (!records.length) {
-                        records = [{ id:'draft', name:'المسودة', html:defaultHTML, showOnHome:true, public:true, school:'مدرسة النور', date:'' }];
+                        render();
+                        saveToLocalStorage();
                     }
-                    render();
-                    saveToLocalStorage();
-                }).catch(() => {
-                    // offline fallback
-                    loadFromLocalStorage();
-                });
+                }).catch(() => loadFromLocalStorage());
             }
 
-            // الاستماع للتغييرات اللحظية
             database.ref(DB_REF_PATH).on('value', snap => {
-                if (localUpdate) {
-                    localUpdate = false;
-                    return;
-                }
+                if (localUpdate) { localUpdate = false; return; }
                 const data = snap.val();
-                if (data && Array.isArray(data)) {
-                    records = data;
-                    render();
-                }
+                if (data && Array.isArray(data)) { records = data; render(); }
             });
 
             function pushToFirebase() {
                 localUpdate = true;
-                database.ref(DB_REF_PATH).set(records);
+                database.ref(DB_REF_PATH).set(records).catch(() => {
+                    showToast('⚠️ تعذر الاتصال بقاعدة البيانات');
+                    localUpdate = false;
+                });
             }
 
-            function saveToLocalStorage() {
-                localStorage.setItem(STORAGE, JSON.stringify(records));
-            }
-
+            function saveToLocalStorage() { localStorage.setItem(STORAGE, JSON.stringify(records)); }
             function loadFromLocalStorage() {
                 try {
                     const saved = localStorage.getItem(STORAGE);
                     if (saved) records = JSON.parse(saved);
-                    if (!records.length) {
-                        records = [{ id:'draft', name:'المسودة', html:defaultHTML, showOnHome:true, public:true, school:'مدرسة النور', date:'' }];
-                    }
-                } catch (e) {
-                    records = [{ id:'draft', name:'المسودة', html:defaultHTML, showOnHome:true, public:true, school:'مدرسة النور', date:'' }];
-                }
+                    if (!records.length) records = [{ id:'draft', name:'المسودة', html:defaultHTML, showOnHome:true, public:true, school:'مدرسة النور', date:'' }];
+                } catch { records = [{ id:'draft', name:'المسودة', html:defaultHTML, showOnHome:true, public:true, school:'مدرسة النور', date:'' }]; }
             }
 
-            // عند الحفظ محلياً نرسل للخادم
-            function saveRecords(broadcast = true) {
-                saveToLocalStorage();
-                if (broadcast && firebase.database().ref('.info/connected').once('value').val()) {
-                    pushToFirebase();
-                }
-            }
+            function saveRecords(broadcast = true) { saveToLocalStorage(); if (broadcast) pushToFirebase(); }
 
-            // التحميل الأولي
             loadFromLocalStorage();
+            render();
             loadFromFirebase();
 
             function render() {
@@ -362,17 +312,13 @@
                 });
 
                 document.querySelectorAll('.schedule-table td, .schedule-table th').forEach(el => {
-                    if (!isDevMode) {
-                        el.removeAttribute('contenteditable');
-                        el.style.cursor = 'default';
-                    } else {
-                        el.contentEditable = 'true';
-                        el.style.cursor = 'text';
-                    }
+                    if (!isDevMode) { el.removeAttribute('contenteditable'); el.style.cursor = 'default'; }
+                    else { el.contentEditable = 'true'; el.style.cursor = 'text'; }
                 });
                 document.getElementById('devIndicator').classList.toggle('active', isDevMode);
             }
 
+            // ===== المطور =====
             function setDevMode(val) {
                 isDevMode = val;
                 document.getElementById('devModeToggle').checked = val;
@@ -386,42 +332,51 @@
                 const input = document.getElementById('passwordInput');
                 const error = document.getElementById('passwordError');
                 overlay.classList.add('show');
-                input.value = '';
-                error.style.display = 'none';
+                input.value = ''; error.style.display = 'none';
                 input.focus();
                 document.getElementById('btnPasswordSubmit').onclick = () => {
-                    if (input.value === PASSWORD) {
-                        overlay.classList.remove('show');
-                        callback();
-                    } else {
-                        error.style.display = 'block';
-                        input.value = '';
-                    }
+                    if (input.value === PASSWORD) { overlay.classList.remove('show'); callback(); }
+                    else { error.style.display = 'block'; input.value = ''; }
                 };
                 document.getElementById('btnPasswordCancel').onclick = () => overlay.classList.remove('show');
             }
 
-            document.getElementById('btnSettings').addEventListener('click', () => {
-                askPasswordThen(() => {
-                    document.getElementById('settingsOverlay').classList.add('show');
-                    document.getElementById('showAllToggle').checked = showAll;
-                    document.getElementById('devModeToggle').checked = isDevMode;
-                    refreshRecordList();
-                });
-            });
+            document.getElementById('btnSettings').addEventListener('click', () => askPasswordThen(() => {
+                document.getElementById('settingsOverlay').classList.add('show');
+                document.getElementById('showAllToggle').checked = showAll;
+                document.getElementById('devModeToggle').checked = isDevMode;
+                refreshRecordList();
+            }));
 
-            document.getElementById('devModeToggle').addEventListener('change', function() {
-                setDevMode(this.checked);
-            });
-
-            document.getElementById('btnCloseSettings').addEventListener('click', () => {
-                document.getElementById('settingsOverlay').classList.remove('show');
-            });
-
+            document.getElementById('devModeToggle').addEventListener('change', function() { setDevMode(this.checked); });
+            document.getElementById('btnCloseSettings').addEventListener('click', () => document.getElementById('settingsOverlay').classList.remove('show'));
             document.getElementById('showAllToggle').addEventListener('change', function() {
                 showAll = this.checked;
-                localStorage.setItem('showAll', showAll.toString());
+                localStorage.setItem('showAll', showAll);
                 render();
+            });
+
+            // إنشاء جدول جديد
+            document.getElementById('btnNewTable').addEventListener('click', () => {
+                const emptyHTML = `<table class="schedule-table"><colgroup><col style="width:80px;"><col style="width:200px;"><col style="width:130px;"><col style="width:140px;"><col style="width:160px;"></colgroup><thead><tr><th>التسلسل</th><th>الموضوع</th><th>الوقت</th><th>رقم الغرفة</th><th>المدرس</th></tr></thead><tbody></tbody></table>`;
+                const record = {
+                    id: Date.now().toString(),
+                    name: 'جدول جديد ' + (records.length + 1),
+                    html: emptyHTML,
+                    school: 'المدرسة',
+                    date: new Date().toLocaleDateString('ar-EG', { weekday:'long', year:'numeric', month:'long', day:'numeric' }),
+                    showOnHome: true,
+                    public: true
+                };
+                records.unshift(record);
+                saveRecords();
+                activeId = record.id;
+                showAll = false;
+                document.getElementById('showAllToggle').checked = false;
+                localStorage.setItem('showAll', 'false');
+                render();
+                refreshRecordList();
+                showToast('➕ تم إنشاء جدول جديد');
             });
 
             document.getElementById('btnSaveRecord').addEventListener('click', () => {
@@ -457,8 +412,7 @@
             }
 
             window._loadRecord = (id) => {
-                activeId = id;
-                showAll = false;
+                activeId = id; showAll = false;
                 document.getElementById('showAllToggle').checked = false;
                 localStorage.setItem('showAll', 'false');
                 render();
@@ -475,37 +429,38 @@
             window._deleteRecord = (id) => {
                 if (!confirm('حذف السجل؟')) return;
                 records = records.filter(r => r.id !== id);
-                saveRecords();
-                render();
-                refreshRecordList();
+                saveRecords(); render(); refreshRecordList();
             };
 
-            // ============== المشاركة ==============
+            // ===== المشاركة =====
             function isLocalFile() { return window.location.protocol === 'file:'; }
-            function getShareableUrl() { return isLocalFile() ? null : window.location.href.split('#')[0]; }
-            function warnIfLocal() { if (isLocalFile()) { showToast('⚠️ أنت على ملف محلي. ارفع الموقع للمشاركة.'); return true; } return false; }
+            function getShareableUrl() {
+                if (isLocalFile()) return window.location.href; // fallback
+                const base = window.location.href.split('#')[0].split('?')[0];
+                return base + '?t=' + Date.now();
+            }
             function copyToClipboard(text) {
-                if (navigator.clipboard) { navigator.clipboard.writeText(text).then(() => showToast('🔗 تم نسخ الرابط')); }
+                if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast('🔗 تم نسخ الرابط'));
                 else { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('🔗 تم النسخ'); }
             }
             function nativeShare(url) {
-                if (isLocalFile()) return warnIfLocal();
-                if (navigator.share) { navigator.share({ title: 'جدول الدروس', text: 'تفضل بالإطلاع على جدول الدروس', url: url }).catch(() => {}); }
-                else { copyToClipboard(url); showToast('📋 الرابط جاهز، شاركه يدوياً'); }
+                if (navigator.share) navigator.share({ title: 'جدول الدروس', text: 'تفضل بالإطلاع على جدول الدروس', url: url }).catch(() => {});
+                else { copyToClipboard(url); showToast('📋 الرابط جاهز'); }
             }
             function showQRCode() {
                 const url = getShareableUrl();
                 const overlay = document.getElementById('qrOverlay');
-                const warning = document.getElementById('localFileWarning');
                 const urlDisplay = document.getElementById('qrUrlDisplay');
                 const container = document.getElementById('qrcodeCanvas');
                 overlay.classList.add('show');
                 container.innerHTML = '';
-                if (isLocalFile()) { warning.style.display = 'block'; urlDisplay.textContent = 'ملف محلي - غير قابل للمشاركة'; }
-                else { warning.style.display = 'none'; urlDisplay.textContent = url; new QRCode(container, { text: url, width: 200, height: 200, colorDark: '#1a6fb5', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); }
+                urlDisplay.textContent = isLocalFile() ? '⚠️ ملف محلي' : url;
+                try {
+                    new QRCode(container, { text: url, width: 200, height: 200, colorDark: '#1a6fb5', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+                } catch (e) {
+                    container.innerHTML = '<p style="color:red;">تعذر إنشاء الباركود</p>';
+                }
             }
-            function exportWord() { /* unchanged */ }
-            function printWithOrientation(orientation) { /* unchanged */ }
 
             document.getElementById('btnShare').addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -516,17 +471,30 @@
                 if (!action) return;
                 e.preventDefault();
                 document.getElementById('shareDropdown').classList.remove('show');
-                if (action === 'share-site') { const url = getShareableUrl(); if (!url) warnIfLocal(); else nativeShare(url); }
+                const url = getShareableUrl();
+                if (action === 'share-site') nativeShare(url);
                 else if (action === 'qr-code') showQRCode();
-                else if (action === 'copy-link') { const url = getShareableUrl(); if (!url) { warnIfLocal(); copyToClipboard(window.location.href); } else copyToClipboard(url); }
-                else if (action === 'print-landscape') printWithOrientation('landscape');
-                else if (action === 'print-portrait') printWithOrientation('portrait');
-                else if (action === 'pdf') { printWithOrientation('landscape'); showToast('📑 استخدم حفظ كـ PDF من نافذة الطباعة'); }
-                else if (action === 'word') exportWord();
+                else if (action === 'copy-link') copyToClipboard(url);
+                else if (action === 'print-landscape') { document.body.classList.add('print-landscape'); setTimeout(() => { window.print(); document.body.classList.remove('print-landscape'); }, 100); }
+                else if (action === 'print-portrait') { document.body.classList.add('print-portrait'); setTimeout(() => { window.print(); document.body.classList.remove('print-portrait'); }, 100); }
+                else if (action === 'pdf') { document.body.classList.add('print-landscape'); setTimeout(() => { window.print(); document.body.classList.remove('print-landscape'); }, 100); showToast('📑 احفظ كـ PDF'); }
+                else if (action === 'word') {
+                    const cards = document.querySelectorAll('.schedule-card');
+                    let html = '';
+                    cards.forEach(card => {
+                        const school = card.querySelector('.school-name')?.textContent || '';
+                        const date = card.querySelector('.date')?.textContent || '';
+                        const table = card.querySelector('.table-wrap')?.innerHTML || '';
+                        html += `<div style="margin-bottom:20px;"><h2 style="text-align:center;">${school}</h2><p style="text-align:center;">${date}</p>${table}</div>`;
+                    });
+                    const blob = new Blob(['\ufeff' + `<html dir="rtl"><head><meta charset="UTF-8"><style>body{font-family:'Cairo',sans-serif;direction:rtl;padding:20px;} table{border-collapse:collapse;width:100%;} th,td{border:1px solid #000;padding:8px;text-align:center;}</style></head><body>${html}</body></html>`], { type: 'application/msword' });
+                    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'جدول_الدروس.doc'; a.click();
+                    showToast('📄 تم التصدير');
+                }
                 else if (action === 'image') {
                     html2canvas(document.querySelector('.schedule-card') || document.body, { scale:2, backgroundColor:'#fff' })
-                    .then(canvas => { const a = document.createElement('a'); a.download = 'جدول_الدروس.png'; a.href = canvas.toDataURL(); a.click(); showToast('🖼️ تم حفظ الصورة'); })
-                    .catch(() => showToast('⚠️ خطأ في التصدير'));
+                    .then(canvas => { const a = document.createElement('a'); a.download = 'جدول_الدروس.png'; a.href = canvas.toDataURL(); a.click(); showToast('🖼️ تم الحفظ'); })
+                    .catch(() => showToast('⚠️ خطأ'));
                 }
             });
             document.getElementById('btnCloseQr').addEventListener('click', () => document.getElementById('qrOverlay').classList.remove('show'));
@@ -536,9 +504,35 @@
             });
 
             // أزرار المطور
-            document.getElementById('btnAddRow').addEventListener('click', () => { /* unchanged */ });
-            document.getElementById('btnRemoveRow').addEventListener('click', () => { /* unchanged */ });
-            document.getElementById('btnResetTable').addEventListener('click', () => { /* unchanged */ });
+            document.getElementById('btnAddRow').addEventListener('click', () => {
+                if (!isDevMode) return;
+                const tbody = document.querySelector('.schedule-table tbody');
+                if (!tbody) return;
+                const rowCount = tbody.children.length + 1;
+                const colCount = tbody.querySelector('tr')?.children.length || 5;
+                const newRow = document.createElement('tr');
+                for (let i = 0; i < colCount; i++) {
+                    const td = document.createElement('td');
+                    td.contentEditable = 'true';
+                    td.textContent = i === 0 ? toArabic(rowCount.toString()) : (i === 2 ? '--:--' : '—');
+                    newRow.appendChild(td);
+                }
+                tbody.appendChild(newRow);
+                saveCurrentTable();
+            });
+            document.getElementById('btnRemoveRow').addEventListener('click', () => {
+                if (!isDevMode) return;
+                const tbody = document.querySelector('.schedule-table tbody');
+                if (tbody && tbody.children.length > 2) { tbody.lastChild.remove(); saveCurrentTable(); }
+            });
+            document.getElementById('btnResetTable').addEventListener('click', () => {
+                if (!isDevMode) return;
+                if (confirm('إعادة تعيين الجدول؟')) {
+                    const table = document.querySelector('.schedule-table');
+                    if (table) table.parentElement.innerHTML = defaultHTML;
+                    saveCurrentTable(); render();
+                }
+            });
 
             function saveCurrentTable() {
                 if (!isDevMode) return;
@@ -583,8 +577,7 @@
             render();
 
             document.addEventListener('keydown', e => {
-                if (e.ctrlKey && e.key === 'k') { e.preventDefault();
-                    document.getElementById('searchInput').focus(); }
+                if (e.ctrlKey && e.key === 'k') { e.preventDefault(); document.getElementById('searchInput').focus(); }
                 if (e.key === 'Escape') {
                     document.getElementById('passwordOverlay').classList.remove('show');
                     document.getElementById('settingsOverlay').classList.remove('show');
